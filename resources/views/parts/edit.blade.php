@@ -59,12 +59,13 @@
             wrapper='materials-wrapper'>
             @if ($part->partMaterials->count())
                 @foreach ($part->partMaterials as $index => $partMaterial)
-                    <x-form.combobox name="materials[{{ $index }}][material_id]" label='انتخاب ماده' :options='$materials' :selected="$partMaterial->material_id" />
-                    <x-form.input name="materials[{{ $index }}][quantity]" label='ضریب مصرف' :value="$partMaterial->quantity" />
+                    <x-form.combobox name="materials[{{ $index }}][material_id]" label='انتخاب ماده' :options='$materials' 
+                    :selected="$partMaterial->material_id" />
+                    <x-form.input name="materials[{{ $index }}][quantity]" label='مقدار مصرف' :value="$partMaterial->quantity"/>
                 @endforeach
             @else
                 <x-form.combobox name='materials[0][material_id]' label='انتخاب ماده' :options='$materials' />
-                <x-form.input name='materials[0][quantity]' label='ضریب مصرف' />
+                <x-form.input name='materials[0][quantity]' label='مقدار مصرف' />
             @endif
         </x-ui.form-info>
         <template class="lg:col-span-2" id="material-template">
@@ -74,16 +75,19 @@
                 </button>
                 <div class=" grid grid-cols-1 md:grid-cols-2 gap-4 pb-2 border-b border-gray-200">
                     <x-form.combobox name='materials[__INDEX__][material_id]' label='انتخاب ماده' :options='$materials' />
-                    <x-form.input name='materials[__INDEX__][quantity]' label='ضریب مصرف' />
+                    <x-form.input name='materials[__INDEX__][quantity]' label='مقدار مصرف' />
                 </div>
             </div>
         </template>
 
-        <x-ui.form-info h2='فرآیند ها' h2_desc='مقدار استاندارد انجام فرآیند مثلا 2 ساعت جوشکاری' add='add-process' wrapper='processes-wrapper'>
+        <x-ui.form-info h2='فرآیند ها' h2_desc='مقدار استاندارد انجام فرآیند مثلا 2 ساعت جوشکاری' add='add-process'
+         wrapper='processes-wrapper'>
             @if ($part->partProcesses->count())
                 @foreach ($part->partProcesses as $index => $partProcess)
-                    <x-form.combobox name="processes[{{ $index }}][process_id]" label='انتخاب فرآیند' :options='$processes' :selected="$partProcess->process_id" />
-                    <x-form.input name="processes[{{ $index }}][standard_quantity]" label='مقدار استاندارد ' :value="$partProcess->standard_quantity" />
+                    <x-form.combobox name="processes[{{ $index }}][process_id]" label='انتخاب فرآیند' :options='$processes' 
+                    :selected="$partProcess->process_id" />
+                    <x-form.input name="processes[{{ $index }}][standard_quantity]" label='مقدار استاندارد ' 
+                    :value="$partProcess->standard_quantity" />
                 @endforeach
             @else
                 <x-form.combobox name='processes[0][process_id]' label='انتخاب فرآیند' :options='$processes' />

@@ -24,7 +24,7 @@ class StoreProcessRatesRequest extends FormRequest
     {
         return [
             'process_id' => ['required', 'exists:processes,id'],
-            'rate_per_unit' => ['required', 'numeric', 'min:0'],
+            'rate_per_unit' => ['required', 'numeric', 'min:0', 'max:999999999999'],
         ];
     }
 }

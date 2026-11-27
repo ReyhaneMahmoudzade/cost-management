@@ -58,8 +58,10 @@
 
         <x-ui.form-info h2='مواد سازنده' h2_desc='توضیحات دلخواه در صورت نیاز' add='add-material'
             wrapper='materials-wrapper'>
-            <x-form.combobox name='materials[0][material_id]' label='انتخاب ماده' :options='$materials' />
-            <x-form.input name='materials[0][quantity]' label='ضریب مصرف' />
+            {{-- <x-form.combobox name='' label='' :options='$materials' /> --}}
+            <x-form.combobox2 name='materials[0][material_id]' label='انتخاب ماده' :options="$materials" textField="name"
+                textField2="width" />
+            <x-form.input name='materials[0][quantity]' label='مقدار مصرف' />
         </x-ui.form-info>
         <template class="lg:col-span-2" id="material-template">
             <div class="js-dynamic-row">
@@ -67,13 +69,16 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
                 <div class=" grid grid-cols-1 md:grid-cols-2 gap-4 pb-2 border-b border-gray-200">
-                    <x-form.combobox name='materials[__INDEX__][material_id]' label='انتخاب ماده' :options='$materials' />
-                    <x-form.input name='materials[__INDEX__][quantity]' label='ضریب مصرف' />
+                    {{-- <x-form.combobox name='' label='انتخاب ماده' :options='$materials' /> --}}
+                    <x-form.combobox2 name='materials[__INDEX__][material_id]' label='انتخاب ماده' :options="$materials"
+                        textField="name" textField2="width" />
+                    <x-form.input name='materials[__INDEX__][quantity]' label='مقدار مصرف' />
                 </div>
             </div>
         </template>
 
-        <x-ui.form-info h2='فرآیند ها' h2_desc='مقدار استاندارد انجام فرآیند مثلا 2 ساعت جوشکاری' add='add-process' wrapper='processes-wrapper'>
+        <x-ui.form-info h2='فرآیند ها' h2_desc='مقدار استاندارد انجام فرآیند مثلا 2 ساعت جوشکاری' add='add-process'
+            wrapper='processes-wrapper'>
             <x-form.combobox name='processes[0][process_id]' label='انتخاب فرآیند' :options='$processes' />
             <x-form.input name='processes[0][standard_quantity]' label='مقدار استاندارد ' />
         </x-ui.form-info>
@@ -84,8 +89,7 @@
                 </button>
                 <div class=" grid grid-cols-1 md:grid-cols-2 gap-4 pb-2 border-b border-gray-200">
                     <x-form.combobox name='processes[__INDEX__][process_id]' label='انتخاب فرآیند' :options='$processes' />
-                    <x-form.input name='processes[__INDEX__][standard_quantity]'
-                        label='مقدار استاندارد ' />
+                    <x-form.input name='processes[__INDEX__][standard_quantity]' label='مقدار استاندارد ' />
                 </div>
             </div>
         </template>

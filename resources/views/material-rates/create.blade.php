@@ -19,7 +19,7 @@
 
         <x-ui.form-info h2='اطلاعات پایه' h2_desc='ابتدا ماده را انتخاب و سپس نرخ مورد نظر خود را وارد کنید.'>
             <x-form.combobox name='material_id' label='نام ماده' :options='$materials' />
-            <x-form.input name='rate_per_unit' label='نرخ واحد (ریال)' />
+            <x-form.input name='rate_per_unit' label='نرخ واحد (دلار)'  />
         </x-ui.form-info>
 
         <div class="flex items-center justify-end gap-3 pt-6 ">

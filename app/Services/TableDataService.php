@@ -48,7 +48,7 @@ class TableDataService
                 'label' => 'نرخ فعال',
                 'value' => function ($row) {
                     $rate = $row->activeRate?->rate_per_unit;
-                    return $rate ? number_format($rate) . ' ریال' : '-';
+                    return $rate ? number_format((float) $rate, 4) . ' دلار' : '-';
                 },
             ],
             ['label' => 'عملیات', 'type'  => 'actions'],
@@ -97,7 +97,7 @@ class TableDataService
                 'label' => 'نرخ فعال',
                 'value' => function ($row) {
                     $rate = $row->activeRate?->rate_per_unit;
-                    return $rate ? number_format($rate) . ' ریال' : '-';
+                    return $rate ? number_format((float) $rate, 4) . ' دلار' : '-';
                 },
             ],
             ['label' => 'عملیات', 'type'  => 'actions'],

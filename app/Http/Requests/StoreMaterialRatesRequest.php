@@ -24,7 +24,7 @@ class StoreMaterialRatesRequest extends FormRequest
     {
         return [
             'material_id' => ['required', 'exists:materials,id'],
-            'rate_per_unit' => ['required', 'numeric', 'min:0'],
+            'rate_per_unit' => ['required', 'numeric', 'min:0', 'max:999999999999'],
         ];
     }
 }

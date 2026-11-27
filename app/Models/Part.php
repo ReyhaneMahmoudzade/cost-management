@@ -26,6 +26,12 @@ class Part extends Model
         return $this->hasMany(PartProcess::class);
     }
 
+
+    public function costEstimationSnapshots()
+    {
+        return $this->hasMany(CostEstimationSnapshot::class);
+    }
+
     public function processes()
     {
         return $this->belongsToMany(
