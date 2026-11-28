@@ -1,21 +1,20 @@
 {
-  "app": "cost-management",
-  "port": 3000,
-  "build": {
-    "location": "germany"
-  },
-  "disks": [
-    {
-      "name": "my-disk",
-      "mountTo": "path/to/folder"
+    "app": "cost-management",
+    "port": 3000,
+    "build": {
+        "location": "iran"
+    },
+    "disks": [
+        {
+            "name": "database",
+            "mountTo": "/var/www/html/database/"
+        }
+    ],
+    "laravel": {
+        "npmMirror": true,
+        "installDevDependencies": true,
+        "configCache": true,
+        "routeCache": true,
+        "buildAssets": true
     }
-  ],
-  "laravel": {
-    "npmMirror": true,
-    "installDevDependencies": true,
-    "configCache": true,
-    "routeCache": true,
-    "buildAssets": true
-  }
 }
-
